@@ -1,0 +1,30 @@
+{
+  "target": "http://127.0.0.1:4390",
+  "paths": [
+    "/"
+  ],
+  "devices": [
+    "desktop",
+    "pixel"
+  ],
+  "mode": "sweep",
+  "dpr": 1,
+  "readOnly": true,
+  "video": false,
+  "signal": true,
+  "pageWorkers": 2,
+  "regressionsOnly": true,
+  "rules": "starlight.rules.json",
+  "sources": {
+    "ui/**": [
+      "/"
+    ]
+  },
+  "watch": {
+    "roots": [
+      "ui"
+    ],
+    "debounceMs": 400,
+    "affected": true
+  }
+}

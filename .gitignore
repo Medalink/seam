@@ -1,0 +1,10 @@
+target/
+node_modules/
+desktop/gen/
+.starlight/
+.env
+.env.*
+*.key
+*.pem
+release.local.json
+data/

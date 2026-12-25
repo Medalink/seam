@@ -1,0 +1,90 @@
+{
+  "kind": "app",
+  "name": "seam",
+  "title": "Seam",
+  "why": "Desktop app with Signal shell and updates plus browser access sharing one WebGL2/WebGPU silk studio UI",
+  "layout": "shell",
+  "web": "node",
+  "port": 4390,
+  "desktop": "tauri",
+  "sync": false,
+  "packages": {
+    "app-releases": {
+      "package": "@medalink/app-releases",
+      "version": "0.2.0",
+      "commit": "33b04dee04caa4be1723b6d9d234e7815146eb6e",
+      "files": {
+        "index.mjs": "2719ef6bb0b7d6d84cf09552bac81991950fbe5f714870b3392b058cdfca1716"
+      }
+    }
+  },
+  "approvals": {
+    "base64": "yeah let's do that so it can launch as a desktop app using the shell and updaters and latest signal-design.",
+    "minisign-verify": "yeah let's do that so it can launch as a desktop app using the shell and updaters and latest signal-design.",
+    "semver": "yeah let's do that so it can launch as a desktop app using the shell and updaters and latest signal-design.",
+    "serde_json": "yeah let's do that so it can launch as a desktop app using the shell and updaters and latest signal-design.",
+    "tauri": "yeah let's do that so it can launch as a desktop app using the shell and updaters and latest signal-design.",
+    "tauri-plugin-updater": "yeah let's do that so it can launch as a desktop app using the shell and updaters and latest signal-design.",
+    "tauri-build": "yeah let's do that so it can launch as a desktop app using the shell and updaters and latest signal-design.",
+    "webview2-com": "yeah let's do that so it can launch as a desktop app using the shell and updaters and latest signal-design.",
+    "windows-core": "yeah let's do that so it can launch as a desktop app using the shell and updaters and latest signal-design.",
+    "http://127.0.0.1:47321": "Best id we can use sky + open it and attach to the website running the dye canvas"
+  },
+  "signal": {
+    "tag": "v1.5.124",
+    "digest": "sha256:073ec8b412baa8c517577f4486c2ab7644d4bb3fc0fadcdf793b64bb4cf76bf8",
+    "files": {
+      "LICENSE": "81c53e2075e31182e934adddb240dc5131e11acc1f6c04de5ba9fdec5e5cfef8",
+      "signal.js": "a7b80b6ed9b1c77e6241af6627a3f1e7e7439db450fa8f133007a3d59b53d88d",
+      "fonts/OFL-Literata.txt": "0d9de9e1245e58b9041555a401e4f2638ddf4831f84422430f2bb22c2e08638b",
+      "fonts/source-code-pro-600-latin-ext.woff2": "5af950e1451cb5d96f65b0f88c86b2351c838a96dd9d1fe0c3b1e541ecc90690",
+      "fonts/leon-sans.woff2": "487685bb6df6bc573969d1b69836550148e79f50cbc80cd9060f06671f2a6039",
+      "fonts/source-code-pro-500-latin.woff2": "8966fa3fbe70f63675bbededb8389023c07258bc46a831fd6d146cb062a5811f",
+      "fonts/source-code-pro-500-latin-ext.woff2": "2c99302d9df77d668b368aedade71e23cddba2c7bf248f88afac488058136743",
+      "fonts/source-code-pro-400-symbols.woff2": "b73d2ebf86f16a64fa035b11e3a57b9b573ee124a4d1abd42c6fed7a032cc0c3",
+      "fonts/OFL-Geist.txt": "14a881d853933a59c8dc922843392e94d9a0ad249b1d63f02c80557b9b0453d8",
+      "fonts/source-code-pro-400-latin-ext.woff2": "1d42025d5d98f073bf0baba96fd5edb020ac8c9ed4d98b550f22ad80267ecaa3",
+      "fonts/geist-sans.woff2": "3626eba547294501c8a4d662c7d9ea3b49734409a4c5a1ccf12fa86429b1687e",
+      "fonts/literata-latin.woff2": "d9b7679789c72b232e4983195f1380ef1676c0a7d462c3ac2b0e1d8634b0c2df",
+      "fonts/source-code-pro-400-italic.woff2": "62cfd505807fcb0647885704753f297cb20fef708fbc2b4627fb36667fe78c71",
+      "fonts/literata-italic-latin-ext.woff2": "a09422aae71aae44440b8416b9128b75c8dff3ebfb4b7dc05d6ffacd1ff6ce2a",
+      "fonts/source-code-pro-400-latin.woff2": "75aa8cacfd459d58d7c093f3ff0ab8745cc878dfc93c5d4cda052791aeace878",
+      "fonts/OFL-LeonSans.txt": "c4ba68e73023d079714039c021dc9dd9022da81d106a700c2fb48528d78664ac",
+      "fonts/source-code-pro-400.woff2": "714eee29b70d191f5bf4b3a06b68f2c50522b1303d31c7d44dcefdcc5f9defd0",
+      "fonts/source-code-pro-600-symbols.woff2": "cebc741658b2f5414bf303f88a12818717694b528befb02e2bdad58f8e658f4c",
+      "fonts/literata-latin-ext.woff2": "a0940640642a093555db84146dd52d9791825b896c8bfd31243df3cb288e00df",
+      "fonts/source-code-pro-600.woff2": "488b2806e8a76192c2ceef29b498ba01e46b697578b200ede1b5cad855c379ba",
+      "fonts/OFL.txt": "1aa6bd8aa9e543368826b9defe4d82a1fdcae1d0ae0ea2749e1842fa453f601f",
+      "fonts/source-code-pro-600-latin.woff2": "0d1ec7219990cad29c487df2e1fc6651671fd5224daec191cae5f649824cb7bd",
+      "fonts/literata-italic-latin.woff2": "270ca72991c5a6b98467ec1ac9f289c7ffa2a614f306879d0028d6bb2f7a0918",
+      "fonts/source-code-pro-600-italic.woff2": "ed7db29b0c19c4de107e63f8e7c481000b83cd4e47c2541224e83293c9672158",
+      "signal.css": "29c3d4ce9fafd3deef8fec020bfe594d06c233b83d87d5673873999989afb662"
+    }
+  },
+  "starter": {
+    "commit": "9d9b621d19afef159d10abc4c944ba51c803df5d",
+    "files": {
+      ".editorconfig": "sha256:7a14a76f86fbba2f1dc91d2d57bfe1ded6c3e2e86daedc5d67cb064183358b5b",
+      ".gitattributes": "sha256:ed78a0c5e480aa0d75d8d7b91e2c326118b9dbf1c00a4ec179708fff9a8a78ac",
+      ".gitignore": "sha256:57927cca3066300aae5f30c76acb93fc73c34c2eb04da29943f4817583aab399",
+      "AGENTS.md": "sha256:0f994c2f0d854884165dfb0534645818a8f5e7f89ebae30178b60d1c58592f63",
+      "CLAUDE.md": "sha256:336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "desktop/build.rs": "sha256:f2d07410511dab458bf6358d8ca635ff36d4722ec7c575b87bcfbd0a9961e515",
+      "desktop/capabilities/main.json": "sha256:3dbfbb122286b90490899da5f9f1a6a159b736c4a675978c75d1eaa50d798fd7",
+      "desktop/Cargo.toml": "sha256:077a9999af124daee5bdd6945f9ed9d68628a43eb8f1bf927450fe3ee710c097",
+      "desktop/src/main.rs": "sha256:6e8ff17ebb4ba414ef76e64f5ce0df08ee6f5af216f422a6e727246eb3931651",
+      "desktop/src/runtime_stats.rs": "sha256:9730509a52306cf8722d052a4d41a81c12bdeb667ddbcdc3676a111cccc09136",
+      "desktop/src/window_frame.rs": "sha256:a623c500145e93394261c876eeb5215fb8fb36c08a2e0fb1aeabaa4c46ad76a6",
+      "desktop/tauri.conf.json": "sha256:8161f73e51fc5a49a75ee2dfa24f3dac781a13a2c14935bf27683b6996400a3d",
+      "desktop/tauri.macos.conf.json": "sha256:195bf9832fb6521271bc8f9ed25fc5719a8ecdd8e19351126974d4c6df62b893",
+      "rust-toolchain.toml": "sha256:e0e30da8f91e4e7ac49e59dc9b2bef7ca38d365818c414eec5046de729ba8416",
+      "scripts/release.ps1": "sha256:25bfb6c7b7de99022092862978955fb94b4d9e840746461eec3204313851c945",
+      "serve.mjs": "sha256:d28e1eb072fcfea482af019c0f0ce74b73e92a49daac1315811fa72f428e5cbf",
+      "ui/app.mjs": "sha256:101afdaf10663283e249f80ac7d11159b497a90ad64b6f0e2cce37216e2f96d8",
+      "ui/desktop.mjs": "sha256:40d3057f7af67442cbd7e8829696b79d4c12e28362ec1c2f6fd36a5d3397ef2a",
+      "ui/idle.mjs": "sha256:a6ce0a8e4c78b7e3b2149032176ebf74f5416656c73049eeb94b62f8783eba8e",
+      "ui/index.html": "sha256:1b2c53c453d0460ee4411b4ff6d82d6eb5b9af611877c29fa4a29541045f0ce6",
+      "ui/navigation.mjs": "sha256:d7446857821e9c6a8c2bdeb3dc552178c4b4796789c6d5264c478af8f86b695d"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "rules": [
+    {
+      "metric": "run.broken",
+      "maxIncrease": 0
+    },
+    {
+      "metric": "run.blocked",
+      "maxIncrease": 0
+    },
+    {
+      "metric": "run.coverage",
+      "maxDrop": 0.01
+    },
+    {
+      "metric": "run.clicked",
+      "maxDropPct": 5
+    },
+    {
+      "metric": "run.pageErrors",
+      "maxIncrease": 0
+    },
+    {
+      "metric": "controls.buttons",
+      "maxDrop": 0
+    },
+    {
+      "metric": "controls.links.text",
+      "maxDrop": 0
+    },
+    {
+      "metric": "controls.inputs.total",
+      "maxDrop": 0
+    },
+    {
+      "metric": "hygiene.unnamedControls",
+      "maxIncrease": 0
+    },
+    {
+      "metric": "hygiene.smallTapTargets",
+      "maxIncrease": 0
+    },
+    {
+      "metric": "hygiene.imagesWithoutAlt",
+      "maxIncrease": 0
+    },
+    {
+      "metric": "run.consoleErrors",
+      "maxIncrease": 0
+    },
+    {
+      "metric": "run.findings.total",
+      "maxIncrease": 0
+    },
+    {
+      "metric": "run.axe.critical",
+      "maxIncrease": 0
+    },
+    {
+      "metric": "run.axe.serious",
+      "maxIncrease": 0
+    },
+    {
+      "metric": "run.clickable",
+      "maxDropPct": 25
+    },
+    {
+      "metric": "controls.total",
+      "maxDropPct": 25
+    },
+    {
+      "metric": "perf.transferBytes.total",
+      "maxIncreasePct": 10
+    },
+    {
+      "metric": "perf.requests.total",
+      "maxIncreasePct": 25
+    }
+  ]
+}

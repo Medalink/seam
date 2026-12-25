@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en" data-theme="ink">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seam</title>
+  <link rel="stylesheet" href="./signal/signal.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="sd-skip" href="#main">Skip to content</a>
+  <div class="sd-shell" data-phone-nav="bottom">
+    <div class="sd-titlebar" data-tauri-drag-region data-desktop-only hidden role="region" aria-label="Window">
+      <div class="sd-titlebar-start">
+        <svg class="sd-titlebar-mark" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h18v6H9v12H3zM12 12h9v9h-9z"/></svg>
+        <span class="sd-titlebar-brand"><b>Seam</b></span>
+      </div>
+      <div class="sd-titlebar-end">
+        <div class="sd-titlebar-telemetry" data-sd-telemetry="runtime_stats">
+          <button class="sd-titlebar-telemetry-trigger" type="button" aria-describedby="runtime-telemetry">
+            <span class="sd-titlebar-metric">CPU <b data-sd-t="cpu">--</b></span>
+            <span class="sd-titlebar-metric">MEM <b data-sd-t="mem">--</b></span>
+            <span class="sd-titlebar-metric">FPS <b data-sd-t="fps">--</b></span>
+          </button>
+          <div class="sd-titlebar-telemetry-card" id="runtime-telemetry" popover="manual" role="tooltip">
+            <dl>
+              <dt>CPU</dt><dd data-sd-t="cpu">--</dd>
+              <dt>Resident Memory</dt><dd data-sd-t="resident">--</dd>
+              <dt>Virtual Memory</dt><dd data-sd-t="virtual">--</dd>
+              <dt>FPS Average</dt><dd data-sd-t="fpsAvg">--</dd>
+              <dt>FPS Low</dt><dd data-sd-t="fpsLow">--</dd>
+              <dt>Threads</dt><dd data-sd-t="threads">--</dd>
+              <dt>Uptime</dt><dd data-sd-t="uptime">--</dd>
+              <dt>Read I/O</dt><dd data-sd-t="read">--</dd>
+              <dt>Write I/O</dt><dd data-sd-t="write">--</dd>
+            </dl>
+          </div>
+        </div>
+        <div class="sd-window-controls">
+          <button type="button" data-sd-window="minimize" aria-label="Minimize">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h14"/></svg>
+          </button>
+          <button type="button" data-sd-window="maximize" aria-label="Maximize">
+            <svg class="sd-icon-maximize" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12"/></svg>
+            <svg class="sd-icon-restore" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 5V1h10v10h-4M1 5h10v10H1z"/></svg>
+          </button>
+          <button type="button" data-sd-window="close" aria-label="Close">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m2 2 12 12M14 2 2 14"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav class="sd-rail" aria-label="Main">
+      <div class="sd-rail-home" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v6H9v12H3zM12 12h9v9h-9z"/></svg>
+      </div>
+      <div class="sd-rail-list">
+        <a class="sd-rail-item" href="#studio" aria-current="page">
+          <svg class="sd-icon" data-icon="image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="sd-icon-tone" d="M5.8 4.5L18.2 4.5Q19.5 4.5 19.5 5.8L19.5 18.2Q19.5 19.5 18.2 19.5L5.8 19.5Q4.5 19.5 4.5 18.2L4.5 5.8Q4.5 4.5 5.8 4.5ZM15.91 7.5L16.09 7.5Q17 7.5 17 8.41L17 8.59Q17 9.5 16.09 9.5L15.91 9.5Q15 9.5 15 8.59L15 8.41Q15 7.5 15.91 7.5Z" fill="currentColor" fill-opacity="0.16" stroke="none"/><path d="M5.8 4.5L18.2 4.5Q19.5 4.5 19.5 5.8L19.5 18.2Q19.5 19.5 18.2 19.5L5.8 19.5Q4.5 19.5 4.5 18.2L4.5 5.8Q4.5 4.5 5.8 4.5ZM4.5 16L8.08 12.42Q9 11.5 9.92 12.42L12.08 14.58Q13 15.5 13.92 14.58L14.58 13.92Q15.5 13 16.48 13.86L19.5 16.5M15.91 7.5L16.09 7.5Q17 7.5 17 8.41L17 8.59Q17 9.5 16.09 9.5L15.91 9.5Q15 9.5 15 8.59L15 8.41Q15 7.5 15.91 7.5Z" vector-effect="non-scaling-stroke"/></svg>
+          <span>Studio</span>
+        </a>
+        <a class="sd-rail-item" href="#projects">
+          <svg class="sd-icon" data-icon="file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8L8 5.3Q8 4 9.3 4L18.7 4Q20 4 20 5.3L20 14.7Q20 16 18.7 16L16 16M5.3 8L14.7 8Q16 8 16 9.3L16 18.7Q16 20 14.7 20L5.3 20Q4 20 4 18.7L4 9.3Q4 8 5.3 8Z" vector-effect="non-scaling-stroke"/></svg>
+          <span>Projects</span>
+        </a>
+        <a class="sd-rail-item" href="#settings">
+          <svg class="sd-icon" data-icon="settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="sd-icon-tone" d="M11.41 4.5L12.59 4.5Q13.5 4.5 13.5 5.41L13.5 5.59Q13.5 6.5 14.31 6.09L14.59 5.95Q15.5 5.5 16.22 6.22L17.78 7.78Q18.5 8.5 18.05 9.41L17.91 9.69Q17.5 10.5 18.41 10.5L18.59 10.5Q19.5 10.5 19.5 11.41L19.5 12.59Q19.5 13.5 18.59 13.5L18.41 13.5Q17.5 13.5 17.91 14.31L18.05 14.59Q18.5 15.5 17.78 16.22L16.22 17.78Q15.5 18.5 14.59 18.05L14.31 17.91Q13.5 17.5 13.5 18.41L13.5 18.59Q13.5 19.5 12.59 19.5L11.41 19.5Q10.5 19.5 10.5 18.59L10.5 18.41Q10.5 17.5 9.69 17.91L9.41 18.05Q8.5 18.5 7.78 17.78L6.22 16.22Q5.5 15.5 5.95 14.59L6.09 14.31Q6.5 13.5 5.59 13.5L5.41 13.5Q4.5 13.5 4.5 12.59L4.5 11.41Q4.5 10.5 5.41 10.5L5.59 10.5Q6.5 10.5 6.09 9.69L5.95 9.41Q5.5 8.5 6.22 7.78L7.78 6.22Q8.5 5.5 9.41 5.95L9.69 6.09Q10.5 6.5 10.5 5.59L10.5 5.41Q10.5 4.5 11.41 4.5ZM11.8 10.5L12.2 10.5Q13.5 10.5 13.5 11.8L13.5 12.2Q13.5 13.5 12.2 13.5L11.8 13.5Q10.5 13.5 10.5 12.2L10.5 11.8Q10.5 10.5 11.8 10.5Z" fill="currentColor" fill-opacity="0.16" stroke="none"/><path d="M11.41 4.5L12.59 4.5Q13.5 4.5 13.5 5.41L13.5 5.59Q13.5 6.5 14.31 6.09L14.59 5.95Q15.5 5.5 16.22 6.22L17.78 7.78Q18.5 8.5 18.05 9.41L17.91 9.69Q17.5 10.5 18.41 10.5L18.59 10.5Q19.5 10.5 19.5 11.41L19.5 12.59Q19.5 13.5 18.59 13.5L18.41 13.5Q17.5 13.5 17.91 14.31L18.05 14.59Q18.5 15.5 17.78 16.22L16.22 17.78Q15.5 18.5 14.59 18.05L14.31 17.91Q13.5 17.5 13.5 18.41L13.5 18.59Q13.5 19.5 12.59 19.5L11.41 19.5Q10.5 19.5 10.5 18.59L10.5 18.41Q10.5 17.5 9.69 17.91L9.41 18.05Q8.5 18.5 7.78 17.78L6.22 16.22Q5.5 15.5 5.95 14.59L6.09 14.31Q6.5 13.5 5.59 13.5L5.41 13.5Q4.5 13.5 4.5 12.59L4.5 11.41Q4.5 10.5 5.41 10.5L5.59 10.5Q6.5 10.5 6.09 9.69L5.95 9.41Q5.5 8.5 6.22 7.78L7.78 6.22Q8.5 5.5 9.41 5.95L9.69 6.09Q10.5 6.5 10.5 5.59L10.5 5.41Q10.5 4.5 11.41 4.5ZM11.8 10.5L12.2 10.5Q13.5 10.5 13.5 11.8L13.5 12.2Q13.5 13.5 12.2 13.5L11.8 13.5Q10.5 13.5 10.5 12.2L10.5 11.8Q10.5 10.5 11.8 10.5Z" vector-effect="non-scaling-stroke"/></svg>
+          <span>Settings</span>
+        </a>
+      </div>
+      <div class="sd-rail-tools">
+        <a class="sd-rail-item" href="#releases">
+          <svg class="sd-icon" data-icon="tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="sd-icon-tone" d="M5.8 4.5L10.7 4.5Q12 4.5 12.92 5.42L18.58 11.08Q19.5 12 18.58 12.92L12.92 18.58Q12 19.5 11.08 18.58L5.42 12.92Q4.5 12 4.5 10.7L4.5 5.8Q4.5 4.5 5.8 4.5ZM8.41 7.5L8.59 7.5Q9.5 7.5 9.5 8.41L9.5 8.59Q9.5 9.5 8.59 9.5L8.41 9.5Q7.5 9.5 7.5 8.59L7.5 8.41Q7.5 7.5 8.41 7.5Z" fill="currentColor" fill-opacity="0.16" stroke="none"/><path d="M5.8 4.5L10.7 4.5Q12 4.5 12.92 5.42L18.58 11.08Q19.5 12 18.58 12.92L12.92 18.58Q12 19.5 11.08 18.58L5.42 12.92Q4.5 12 4.5 10.7L4.5 5.8Q4.5 4.5 5.8 4.5ZM8.41 7.5L8.59 7.5Q9.5 7.5 9.5 8.41L9.5 8.59Q9.5 9.5 8.59 9.5L8.41 9.5Q7.5 9.5 7.5 8.59L7.5 8.41Q7.5 7.5 8.41 7.5Z" vector-effect="non-scaling-stroke"/></svg>
+          <span>Releases</span>
+        </a>
+      </div>
+    </nav>
+    <main class="sd-shell-main" id="main" tabindex="-1">
+      <header class="sd-shell-bar">
+        <div class="sd-shell-bar-title">
+          <h1 class="sd-title">Seam</h1>
+          <span id="section-label">Studio</span>
+        </div>
+        <div class="sd-shell-bar-end">
+          <span class="sd-badge" id="version">0.0.0-dev</span>
+        </div>
+      </header>
+      <div class="sd-shell-content" style="padding:0">
+        <section class="sd-studio" id="view-studio" data-view="studio" aria-label="Studio" style="max-height:100%">
+          <header class="sd-studio-bar">
+            <h2 id="project-name">Untitled silk</h2>
+            <p class="sd-cluster sd-studio-phases"><span class="sd-badge" id="project-dirty" data-tone="pending" hidden>Unsaved</span></p>
+            <div class="sd-studio-actions">
+              <a class="sd-btn" href="#projects">Projects</a>
+              <button type="button" class="sd-btn" id="save-project" aria-keyshortcuts="Control+S">Save</button>
+              <div class="sd-seg sd-seg-inline" role="group" aria-label="Pointer" id="pointer">
+                <button type="button" value="orbit" aria-pressed="false">Orbit</button>
+                <button type="button" value="paint" aria-pressed="true">Paint</button>
+              </div>
+              <button type="button" class="sd-btn sd-btn-icon" id="undo" aria-label="Undo" aria-keyshortcuts="Control+Z" disabled>
+                <svg class="sd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5.5L7.42 9.08Q6.5 10 7.42 10.92L11 14.5M6.5 10L16.2 10Q17.5 10 17.5 11.3L17.5 17.2Q17.5 18.5 16.2 18.5L11 18.5" vector-effect="non-scaling-stroke"/></svg>
+              </button>
+              <button type="button" class="sd-btn" id="run" aria-pressed="true">
+                <svg class="sd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>
+                Run physics
+              </button>
+              <button type="button" class="sd-btn" id="preview-toggle" data-preview-toggle data-sd-key="p" aria-keyshortcuts="P" aria-pressed="false">Dry preview</button>
+              <button type="button" class="sd-btn" id="sky-attach" aria-pressed="false">Attach Sky</button>
+              <a class="sd-btn sd-btn-icon" href="#settings" aria-label="Settings">
+                <svg class="sd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 7h8M17 7h2M5 17h2M11 17h8"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+              </a>
+            </div>
+          </header>
+
+          <div class="sd-studio-workspace" id="workspace" data-preview="false">
+            <section class="sd-studio-stage" id="stage-wrap" data-pointer="paint" aria-label="Studio table">
+              <canvas class="sd-studio-canvas" id="stage" tabindex="0" role="img" aria-label="Silk on the studio table" aria-describedby="stage-keys"></canvas>
+              <canvas class="sd-studio-overlay" id="overlay" aria-hidden="true"></canvas>
+              <p class="sd-sr-only" id="stage-keys">Arrow keys move the applicator over the silk, Enter or Space applies it, Shift with the arrow keys turns the camera, and plus or minus zooms. While a fold waits, Enter applies it, S or Tab flips the side and Escape cancels.</p>
+              <p class="sd-sr-only" aria-live="polite" id="stage-live"></p>
+              <div class="sd-studio-hud" id="tool"><i class="sd-swatch-chip" id="tool-chip"></i><b id="tool-text"></b></div>
+              <div class="sd-studio-tools" role="group" aria-label="Camera">
+                <button type="button" class="sd-btn sd-btn-sm" data-cam="top">Top</button>
+                <button type="button" class="sd-btn sd-btn-sm" data-cam="angle">Angle</button>
+                <button type="button" class="sd-btn sd-btn-sm" data-cam="side">Side</button>
+                <button type="button" class="sd-btn sd-btn-sm" data-cam="under">Under</button>
+                <button type="button" class="sd-btn sd-btn-sm" data-cam="reset">Reset</button>
+              </div>
+              <div class="sd-studio-notice sd-studio-fields" id="fold-confirm" role="group" aria-labelledby="fold-confirm-text" hidden>
+                <p id="fold-confirm-text">The shaded side folds over the crease</p>
+                <div class="sd-cluster">
+                  <button type="button" class="sd-btn sd-btn-sm sd-btn-primary" id="fold-apply" aria-keyshortcuts="Enter">Apply fold</button>
+                  <button type="button" class="sd-btn sd-btn-sm" id="fold-flip" aria-keyshortcuts="S Tab">Flip side</button>
+                  <button type="button" class="sd-btn sd-btn-sm" id="fold-cancel" aria-keyshortcuts="Escape">Cancel</button>
+                </div>
+              </div>
+              <p class="sd-studio-notice" id="notice" hidden></p>
+            </section>
+
+            <aside class="sd-studio-preview" id="dry-preview" aria-labelledby="dry-preview-title" hidden>
+              <header class="sd-studio-preview-head">
+                <h2 id="dry-preview-title">Unfolded dry preview</h2>
+                <span class="sd-badge" id="preview-state" data-tone="pending">Projected dry</span>
+                <div class="sd-seg sd-seg-inline" role="group" aria-label="Side shown" id="preview-side">
+                  <button type="button" value="front" aria-pressed="true">Front</button>
+                  <button type="button" value="back" aria-pressed="false">Back</button>
+                </div>
+                <label class="sd-check"><input type="checkbox" id="preview-creases" checked> Creases</label>
+              </header>
+              <div class="sd-studio-preview-frame" id="dry-preview-frame">
+                <canvas id="dry-preview-canvas" role="img" aria-label="Unfolded silk front, projected dry"></canvas>
+              </div>
+            </aside>
+          </div>
+
+          <section class="sd-studio-dock" aria-label="Studio controls">
+            <div class="sd-stack">
+              <div class="sd-studio-panel" role="group" aria-label="Dye and brush">
+                <div class="sd-field sd-studio-wide">
+                  <label class="sd-field-label" for="brand">Dye line</label>
+                  <div class="sd-studio-row">
+                    <select class="sd-select sd-studio-select-grow" id="brand"></select>
+                    <button type="button" class="sd-btn" data-sd-open="custom-dye">Custom dye</button>
+                  </div>
+                </div>
+                <div class="sd-field sd-studio-wide">
+                  <span class="sd-field-label" id="rack-label">Color <span id="active-dye" class="sd-swatch-active"></span></span>
+                  <div class="sd-swatch-rack" role="group" aria-labelledby="rack-label" id="rack"></div>
+                </div>
+                <div class="sd-field sd-studio-wide">
+                  <span class="sd-field-label" id="applicator-label">Applicator</span>
+                  <div class="sd-seg sd-seg-wrap" role="group" aria-labelledby="applicator-label" id="applicator"></div>
+                </div>
+                <div class="sd-studio-params" id="params"></div>
+              </div>
+
+              <div class="sd-studio-panel" role="group" aria-label="Fold and silk">
+                <div class="sd-field sd-studio-auto">
+                  <span class="sd-field-label" id="stack-label">Fold <output class="sd-studio-readout" id="fold-stack-out" data-fold-stack>Flat (1 layer)</output></span>
+                  <div class="sd-studio-row" role="group" aria-labelledby="stack-label">
+                    <button type="button" class="sd-btn sd-btn-sm" data-add-fold="half-v">Half V</button>
+                    <button type="button" class="sd-btn sd-btn-sm" data-add-fold="half-h">Half H</button>
+                    <button type="button" class="sd-btn sd-btn-sm" data-add-fold="diag">Diag</button>
+                    <button type="button" class="sd-btn sd-btn-sm" data-add-fold="accordion">Pleat 3</button>
+                    <button type="button" class="sd-btn sd-btn-sm" id="crease" aria-pressed="false">Custom fold</button>
+                    <div class="sd-seg sd-seg-inline" role="group" aria-label="Crease snapping" id="fold-assist">
+                      <button type="button" value="assisted" aria-pressed="true">Assisted</button>
+                      <button type="button" value="free" aria-pressed="false">Free</button>
+                    </div>
+                    <button type="button" class="sd-btn sd-btn-sm" id="unfold-one" data-unfold="one">Unfold 1</button>
+                    <button type="button" class="sd-btn sd-btn-sm" id="unfold-all" data-unfold="all">Unfold all</button>
+                    <button type="button" class="sd-btn sd-btn-sm" id="flip">Flip</button>
+                    <button type="button" class="sd-btn sd-btn-sm" id="scissors" aria-pressed="false">Scissors</button>
+                  </div>
+                </div>
+                <label class="sd-field" for="momme"><span class="sd-field-label">Momme <output id="momme-out" for="momme"></output></span><input class="sd-slider" type="range" id="momme" min="1" max="10" step="1" value="6"></label>
+                <div class="sd-field sd-studio-auto">
+                  <span class="sd-field-label" id="silk-label"><span id="fabric-out"></span></span>
+                  <div class="sd-studio-row"><button type="button" class="sd-btn" data-sd-open="fabric-dialog" aria-describedby="silk-label">Silk and size</button></div>
+                </div>
+              </div>
+
+              <div class="sd-studio-panel" role="group" aria-label="Dry and export">
+                <div class="sd-field sd-studio-auto">
+                  <span class="sd-field-label" id="speed-label">Time</span>
+                  <div class="sd-seg sd-seg-inline" role="group" aria-labelledby="speed-label" id="speed"></div>
+                </div>
+                <div class="sd-field sd-studio-auto sd-studio-switches">
+                  <label class="sd-check"><input type="checkbox" role="switch" id="hang"> Hang to dry</label>
+                  <label class="sd-check"><input type="checkbox" role="switch" id="heat"> Moisture heatmap</label>
+                </div>
+                <div class="sd-field sd-studio-auto">
+                  <span class="sd-field-label" id="dry-hint"></span>
+                  <div class="sd-studio-row">
+                    <button type="button" class="sd-btn" data-sd-open="calibrate">Calibrate and room</button>
+                    <button type="button" class="sd-btn" data-sd-open="recipe" id="recipe-open">Recipe and PNG</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <div class="sd-cluster" role="group" aria-label="Silk readout" style="padding:6px 16px;gap:4px 20px">
+            <output class="sd-studio-readout" id="st-silk"></output>
+            <output class="sd-studio-readout" id="st-size"></output>
+            <output class="sd-studio-readout" id="st-wet"></output>
+            <output class="sd-studio-readout" id="st-time"></output>
+          </div>
+        </section>
+        <div class="sd-page sd-regions" id="view-settings" data-view="settings" hidden>
+          <section class="sd-region" aria-labelledby="appearance">
+            <h2 id="appearance" class="sd-title">Appearance</h2>
+            <div class="sd-seg sd-seg-wrap" role="group" aria-label="Theme">
+              <button type="button" data-sd-theme="ink" aria-pressed="true">Ink</button>
+              <button type="button" data-sd-theme="graphite" aria-pressed="false">Graphite</button>
+              <button type="button" data-sd-theme="paper" aria-pressed="false">Paper</button>
+              <button type="button" data-sd-theme="auto" aria-pressed="false">System</button>
+            </div>
+          </section>
+          <section class="sd-region" aria-labelledby="sky-settings">
+            <h2 id="sky-settings" class="sd-title">Sky pen app</h2>
+            <div class="sd-studio-fields">
+              <label class="sd-field"><span class="sd-field-label">Path to sky.exe</span><input class="sd-input" id="sky-path" spellcheck="false" autocomplete="off"></label>
+              <p class="sd-muted" id="sky-status" role="status"></p>
+              <div class="sd-cluster">
+                <button type="button" class="sd-btn" id="sky-path-save">Save path</button>
+                <button type="button" class="sd-btn" id="sky-launch">Launch Sky</button>
+              </div>
+            </div>
+          </section>
+          <section class="sd-region" aria-labelledby="updates">
+            <div class="sd-split">
+              <h2 id="updates" class="sd-title">Updates</h2>
+              <button type="button" class="sd-btn" id="check">Check for updates</button>
+            </div>
+            <p class="sd-muted" id="status" role="status"></p>
+            <div class="sd-banner sd-update" data-tone="pending" data-phase="available" role="group" aria-labelledby="available" id="offer" hidden>
+              <strong id="available"></strong>
+              <div class="sd-banner-actions">
+                <a href="#releases" class="sd-btn">Release notes</a>
+                <button type="button" class="sd-btn" id="apply"></button>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="sd-page sd-regions" id="view-projects" data-view="projects" hidden>
+          <section class="sd-region" aria-labelledby="projects-title">
+            <h2 id="projects-title" class="sd-title">Projects</h2>
+            <div class="sd-studio-fields">
+              <label class="sd-field"><span class="sd-field-label">Project name</span><input class="sd-input" id="project-name-input" maxlength="80" value="Untitled silk"></label>
+              <div class="sd-cluster">
+                <button type="button" class="sd-btn sd-btn-primary" id="project-save">Save</button>
+                <button type="button" class="sd-btn" id="project-copy">Save as copy</button>
+                <button type="button" class="sd-btn" id="project-new">New blank silk</button>
+                <button type="button" class="sd-btn" id="project-export">Export .seam.json</button>
+                <button type="button" class="sd-btn" id="project-import">Import project</button>
+                <input type="file" id="project-file" accept=".seam.json,.silkdye.json,.json,application/json" aria-label="Project file to import" hidden>
+              </div>
+              <p class="sd-studio-hint" id="projects-status" role="status"></p>
+              <div class="sd-grid" id="project-list" aria-label="Saved projects" role="list" style="--min:20rem"></div>
+            </div>
+          </section>
+        </div>
+        <div class="sd-page sd-regions" id="view-releases" data-view="releases" hidden>
+          <section class="sd-region" aria-labelledby="notes">
+            <h2 id="notes" class="sd-title">Release notes</h2>
+            <div class="sd-update-notes" id="history"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="sd-statusbar sd-shell-status" data-cells aria-label="Status">
+      <a class="sd-statusbar-cell" href="#settings">
+        <span class="sd-spark" aria-hidden="true" data-tone="accent" id="bar-spark" data-min="0" data-max="120" data-values=""></span>
+        <b id="bar-status">Loading…</b>
+        <span data-extra id="bar-fps">-- fps</span>
+      </a>
+      <a class="sd-statusbar-cell" href="#studio" data-hide="44">
+        <span class="sd-bars" aria-hidden="true" id="bar-bars">
+          <span></span><span></span><span></span><span></span><span></span>
+        </span>
+        <span id="bar-section">Studio</span>
+      </a>
+      <a class="sd-statusbar-cell" href="#releases" data-grow data-hide="60">
+        <span class="sd-shares" role="img" id="bar-shares" aria-label="Progress toward 60 fps">
+          <i id="bar-share-used"></i><i id="bar-share-headroom" data-tone="success"></i><i id="bar-share-idle" data-quiet></i>
+        </span>
+        <b id="bar-share-label">--% of 60 fps</b>
+      </a>
+      <span class="sd-statusbar-cell" data-hide="60">
+        <span data-tone="accent" id="bar-surface"></span>
+        <span data-tone="extra" id="bar-version"></span>
+      </span>
+      <div class="sd-statusbar-cell sd-statusbar-icons">
+        <button type="button" class="sd-btn sd-btn-ghost sd-btn-icon sd-btn-sm" id="bar-check" aria-label="Check for updates">
+          <span class="sd-statusbar-glyph" id="bar-update-glyph" data-tone="success">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 6a5.75 5.75 0 1 0 0 4M10 6h3.5V2.5"/></svg>
+          </span>
+        </button>
+        <a class="sd-btn sd-btn-ghost sd-btn-icon sd-btn-sm" href="#releases" aria-label="Release notes">
+          <span class="sd-statusbar-glyph" data-tone="accent">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M2 2h6l6 6-6 6-6-6Z"/><circle cx="5.5" cy="5.5" r=".75"/></svg>
+          </span>
+        </a>
+        <button type="button" class="sd-btn sd-btn-ghost sd-btn-icon sd-btn-sm" data-sd-theme-cycle aria-label="Switch theme">
+          <span class="sd-statusbar-glyph">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 0 0 12Z" fill="currentColor"/></svg>
+          </span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <dialog class="sd-dialog" id="fabric-dialog" aria-labelledby="fabric-title">
+    <header class="sd-dialog-head"><span id="fabric-title">Silk and size</span></header>
+    <div class="sd-dialog-body sd-studio-fields">
+      <label><span class="sd-field-label">Weave</span><select class="sd-select" id="weave"></select></label>
+      <label><span class="sd-field-label">Size</span><select class="sd-select" id="size"></select></label>
+      <div class="sd-studio-pair">
+        <label><span class="sd-field-label">Width, cm</span><input class="sd-input" type="number" id="width" min="15" max="250" step="1"></label>
+        <label><span class="sd-field-label">Height, cm</span><input class="sd-input" type="number" id="height" min="15" max="250" step="1"></label>
+      </div>
+      <label><span class="sd-field-label">Pre-treatment</span><select class="sd-select" id="pretreat"></select></label>
+      <label id="damp-field" hidden for="damp"><span class="sd-field-label">Dampness <output id="damp-out" for="damp"></output></span><input class="sd-slider" type="range" id="damp" min="10" max="90" step="5" value="40"></label>
+      <div class="sd-field">
+        <span class="sd-field-label" id="mount-label">Mount</span>
+        <div class="sd-seg sd-seg-inline" role="group" aria-labelledby="mount-label" id="mount"></div>
+      </div>
+      <label><span class="sd-field-label">Fold preset</span><select class="sd-select" id="fold"></select></label>
+      <div class="sd-field">
+        <span class="sd-field-label" id="shape-label">Shape the silk</span>
+        <div class="sd-cluster" role="group" aria-labelledby="shape-label">
+          <button type="button" class="sd-btn sd-btn-sm" data-cut="corners">Trim corners</button>
+          <button type="button" class="sd-btn sd-btn-sm" data-cut="bias">Bias trim</button>
+          <button type="button" class="sd-btn sd-btn-sm" data-cut="restore">Restore</button>
+          <button type="button" class="sd-btn sd-btn-sm" id="reset">Reset silk</button>
+        </div>
+      </div>
+    </div>
+    <footer class="sd-dialog-foot">
+      <button class="sd-btn" type="button" data-sd-close>Done</button>
+    </footer>
+  </dialog>
+
+  <dialog class="sd-dialog sd-dialog-sm" id="custom-dye" aria-labelledby="custom-dye-title">
+    <header class="sd-dialog-head"><span id="custom-dye-title">Custom dye</span></header>
+    <form id="custom-form">
+      <div class="sd-dialog-body sd-studio-fields">
+        <label><span class="sd-field-label">Dye line</span><select class="sd-select" name="brand" id="custom-brand"></select></label>
+        <label id="custom-line-field" hidden><span class="sd-field-label">New line name</span><input class="sd-input" name="line" maxlength="60"></label>
+        <label><span class="sd-field-label">Color name</span><input class="sd-input" name="name" required maxlength="40"></label>
+        <label><span class="sd-field-label">Code, optional</span><input class="sd-input" name="code" maxlength="12"></label>
+        <label><span class="sd-field-label">Color on silk</span><input class="sd-color-input" type="color" name="hex" value="#3a6ea5"></label>
+        <label><span class="sd-field-label">Chemistry</span><select class="sd-select" name="chemistry" id="custom-chemistry"></select></label>
+      </div>
+      <footer class="sd-dialog-foot">
+        <button class="sd-btn" type="button" data-sd-close>Cancel</button>
+        <button class="sd-btn sd-btn-primary">Add dye</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="sd-dialog" id="calibrate" aria-labelledby="calibrate-title">
+    <header class="sd-dialog-head"><span id="calibrate-title">Calibrate to your studio</span></header>
+    <form id="calibrate-form">
+      <div class="sd-dialog-body sd-studio-fields">
+        <label for="temp"><span class="sd-field-label">Room temperature <output id="temp-out" for="temp"></output></span><input class="sd-slider" type="range" id="temp" min="10" max="40" step="1" value="22"></label>
+        <label for="rh"><span class="sd-field-label">Room humidity <output id="rh-out" for="rh"></output></span><input class="sd-slider" type="range" id="rh" min="10" max="95" step="1" value="50"></label>
+        <div class="sd-field">
+          <span class="sd-field-label" id="air-label">Airflow</span>
+          <div class="sd-seg sd-seg-inline" role="group" aria-labelledby="air-label" id="air"></div>
+        </div>
+        <p class="sd-studio-hint">Drop 1 mL of dye on a dry swatch of the same silk, let it dry flat, then measure it.</p>
+        <label><span class="sd-field-label">Profile name</span><input class="sd-input" name="profile" maxlength="40" value="My studio"></label>
+        <div class="sd-studio-pair">
+          <label><span class="sd-field-label">Dried spot, mm</span><input class="sd-input" type="number" name="diameter" min="10" max="400" step="1" value="120" required></label>
+          <label><span class="sd-field-label">Dry time, minutes</span><input class="sd-input" type="number" name="minutes" min="1" max="600" step="1" value="25" required></label>
+        </div>
+        <div class="sd-studio-pair">
+          <label><span class="sd-field-label">Swatch temperature, °C</span><input class="sd-input" type="number" name="temp" min="5" max="45" step="1" value="22"></label>
+          <label><span class="sd-field-label">Swatch humidity, % RH</span><input class="sd-input" type="number" name="rh" min="5" max="98" step="1" value="50"></label>
+        </div>
+        <div class="sd-field">
+          <span class="sd-field-label" id="ring-label">Ring at the edge</span>
+          <div class="sd-seg" role="group" aria-labelledby="ring-label" id="ring"></div>
+        </div>
+        <div class="sd-studio-result" id="calibrate-result" aria-live="polite"></div>
+        <div class="sd-studio-profiles" id="profiles"></div>
+      </div>
+      <footer class="sd-dialog-foot">
+        <button class="sd-btn" type="button" data-sd-close>Close</button>
+        <button class="sd-btn" type="button" id="virtual-drop">Virtual 1 mL drop</button>
+        <button class="sd-btn" type="button" id="save-profile">Save profile</button>
+        <button class="sd-btn sd-btn-primary" id="apply-calibration">Apply</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="sd-dialog" id="recipe" aria-labelledby="recipe-title">
+    <header class="sd-dialog-head"><span id="recipe-title">Recipe</span></header>
+    <div class="sd-dialog-body sd-studio-fields">
+      <p class="sd-studio-hint" id="recipe-silk"></p>
+      <table class="sd-studio-table">
+        <thead><tr><th scope="col">Dye</th><th scope="col" class="sd-studio-num">mL</th><th scope="col" class="sd-studio-num">Grams</th><th scope="col" class="sd-studio-num">% OWG</th></tr></thead>
+        <tbody id="recipe-rows"></tbody>
+      </table>
+      <p class="sd-studio-hint" id="recipe-fix"></p>
+    </div>
+    <footer class="sd-dialog-foot">
+      <button class="sd-btn" type="button" data-sd-close>Close</button>
+      <button class="sd-btn sd-btn-primary" type="button" id="download">Download PNG</button>
+    </footer>
+  </dialog>
+</body>
+</html>
