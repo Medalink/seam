@@ -57,3 +57,7 @@ Before the first release, set the app's public updater key and keep the updater 
 Use roster app release with --web-only to prepare a website release without creating a desktop update. Both surfaces share the version number.
 
 Prepare the first release with `roster app release 0.1.0 --note "Describe what changed."`. For later versions use `roster app release 0.2.0 --since v0.1.0 --dry-run`. Review the notes before shipping. Never publish a package to a public registry.
+
+## License
+
+Seam is licensed under [GPL-3.0-only](LICENSE). Signal and the bundled fonts retain their [own licenses](ui/signal/).
