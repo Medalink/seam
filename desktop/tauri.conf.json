@@ -25,7 +25,11 @@
     }
   },
   "plugins": {
-    "updater": { "active": false, "pubkey": "", "endpoints": [] },
+    "updater": {
+      "active": true,
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDBBNTg0RTg1OUYwOEEwQTMKUldTam9BaWZoVTVZQ2tPS29OTFpFZWYwQ3JlOGZqaTZnWmh3by9XR0NyV3BRU0RTcjM2TnlPWHAK",
+      "endpoints": []
+    },
     "fleet-updater": { "feedBase": "https://github.com/Medalink/seam/releases", "layout": "github" }
   },
   "bundle": {
